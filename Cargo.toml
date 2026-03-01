@@ -1,0 +1,76 @@
+[package]
+name = "simtrade"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance paper trading engine with realistic market simulation"
+license = "MIT"
+
+[dependencies]
+# HTTP server
+axum = { version = "0.8", features = ["macros"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Database
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "postgres", "chrono"] }
+
+# WebSocket client
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+
+# HTTP client
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# JWT verification
+jsonwebtoken = "9"
+
+# Concurrent data structures
+dashmap = "6"
+
+# UUID generation
+uuid = { version = "1", features = ["v4"] }
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Environment variables
+dotenvy = "0.15"
+
+# Hashing
+sha2 = "0.10"
+hex = "0.4"
+
+# Random bytes
+rand = "0.8"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# LRU eviction
+lru = "0.12"
+
+# Errors
+thiserror = "2"
+anyhow = "1"
+
+[dev-dependencies]
+http = "1"
+http-body-util = "0.1"
+serial_test = "3"
+
+[[test]]
+name = "integration"
+path = "tests/integration/mod.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
